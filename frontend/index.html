@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal AI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <span>Personal AI</span>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            <i class="fa-solid fa-plus"></i>
+            New Conversation
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-title">AI TOOLS</p>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Calculator</span>
+            </div>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Weather</span>
+            </div>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Web Search</span>
+            </div>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-database"></i>
+                <span>Database</span>
+            </div>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Document Search</span>
+            </div>
+
+            <div class="tool-item">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Memory</span>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">AI</div>
+                <div>
+                    <h4>Personal Assistant</h4>
+                    <p>Local AI Workspace</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h3>AI Assistant</h3>
+                <p><span class="status-dot"></span> Your assistant is ready</p>
+            </div>
+
+            <button class="clear-btn" onclick="newChat()">
+                <i class="fa-solid fa-trash"></i>
+                Clear Chat
+            </button>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h1>How can I help you today?</h1>
+
+                <p>
+                    Ask questions, manage your data, search documents,
+                    or get help with everyday tasks.
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="useSuggestion('Calculate 25000 + 18000')">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>
+                            <strong>Calculate something</strong>
+                            <small>Perform mathematical calculations</small>
+                        </span>
+                    </button>
+
+                    <button onclick="useSuggestion('Find customer details')">
+                        <i class="fa-solid fa-users"></i>
+                        <span>
+                            <strong>Find customer details</strong>
+                            <small>Retrieve customer information</small>
+                        </span>
+                    </button>
+
+                    <button onclick="useSuggestion('Find customer orders')">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>
+                            <strong>Check orders</strong>
+                            <small>Explore customer order history</small>
+                        </span>
+                    </button>
+
+                    <button onclick="useSuggestion('Weather in Surat')">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <span>
+                            <strong>Check weather</strong>
+                            <small>Get current weather information</small>
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="messages"></div>
+
+        </section>
+
+
+        <!-- INPUT AREA -->
+        <footer class="chat-footer">
+
+            <div class="input-container">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Message your AI assistant..."
+                    rows="1"
+                    onkeydown="handleKey(event)"
+                ></textarea>
+
+                <button id="sendBtn" onclick="sendMessage()">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+
+            </div>
+
+            <p class="footer-note">
+                Personal AI Assistant · Powered by Python and Ollama
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
